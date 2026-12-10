@@ -23,8 +23,15 @@ $age = 3;
         <button>Valider</button>
     </form>
 
-    <?php if (isset($_GET['pseudo'])): ?>
-        <p>Bonjour <?= htmlspecialchars($_GET['pseudo']) ?> !</p>
-    <?php endif; ?>
+    <?php
+    if (isset($_GET['pseudo'])) {
+        $pseudo = trim($_GET['pseudo']);          // le pseudo tapé, sans les espaces autour
+        if ($pseudo === "") {              // s'il est vide
+            echo "Vous n'avez pas rentré votre pseudo !";
+        }else {
+            echo "Bonjour " . htmlspecialchars($pseudo) . " !";
+        }
+}
+?>
 </body>
 </html>
