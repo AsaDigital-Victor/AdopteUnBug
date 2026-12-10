@@ -10,10 +10,20 @@ $age = 3;
     <p>Il a <?= $age ?> ans.</p>
 
     <?php $bugs = ["Segfault", "Michel", "Kevin"]; ?>
+
     <ul>
     <?php foreach ($bugs as $b): ?>
         <li><?= $b ?></li>
     <?php endforeach; ?>
-</ul>
+    </ul>
+
+    <form method="get">
+        <input name="pseudo" placeholder="Ton pseudo">
+        <button>Valider</button>
+    </form>
+
+    <?php if (isset($_GET['pseudo'])): ?>
+        <p>Bonjour <?= htmlspecialchars($_GET['pseudo']) ?> !</p>
+    <?php endif; ?>
 </body>
 </html>
