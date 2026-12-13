@@ -1,0 +1,81 @@
+/* ---------- Couleurs ---------- */
+:root { --rose: #ff4f8b; --rose-fonce: #e03a74; }
+.text-rose { color: var(--rose) !important; }
+.btn-rose { background: var(--rose); border-color: var(--rose); color: #fff; }
+.btn-rose:hover, .btn-rose:focus { background: var(--rose-fonce); border-color: var(--rose-fonce); color: #fff; }
+
+/* Le logo se tortille comme un ver */
+.logo-bug { display: inline-block; animation: tortille 2.5s ease-in-out infinite; }
+@keyframes tortille {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-12deg) translateX(-2px); }
+    75% { transform: rotate(12deg) translateX(2px); }
+}
+
+/* ---------- Zone de swipe ---------- */
+.zone-swipe { position: relative; height: 560px; max-width: 400px; margin: 0 auto; }
+.pile-vide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+             border: 2px dashed var(--bs-border-color); border-radius: 1.5rem; padding: 2rem; }
+
+.carte-bug {
+    position: absolute; inset: 0; overflow: hidden;
+    background: var(--bs-body-bg); border-radius: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+    cursor: grab; user-select: none; touch-action: none;
+    transition: transform .35s ease, opacity .35s ease;
+}
+.carte-bug.en-mouvement { transition: none; cursor: grabbing; }
+/* Les cartes du dessous sont un peu plus petites : effet de pile */
+.carte-bug:nth-last-child(2) { transform: scale(.96) translateY(10px); }
+.carte-bug:nth-last-child(3) { transform: scale(.92) translateY(20px); }
+.carte-bug:not(:last-child) { box-shadow: 0 4px 12px rgba(0, 0, 0, .08); }
+.carte-bug:nth-last-child(n+4) { opacity: 0; }   /* on ne montre que 3 cartes de la pile */
+
+.carte-photo {
+    height: 240px; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 30% 30%, #fff8, transparent 60%), var(--couleur, var(--rose));
+}
+.carte-photo span { font-size: 7rem; filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); animation: respire 3s ease-in-out infinite; }
+@keyframes respire { 50% { transform: scale(1.08) rotate(-4deg); } }
+.carte-corps { padding: 1.1rem 1.3rem; }
+.citation { border-left: 4px solid var(--couleur, var(--rose)); padding-left: .7rem; font-style: italic; font-family: monospace; font-size: .9rem; }
+
+/* Tampons ADOPTÉ / NOPE qui apparaissent pendant le glissement */
+.tampon {
+    position: absolute; top: 28px; z-index: 2; padding: .2rem .8rem; border: 5px solid; border-radius: .6rem;
+    font-size: 2.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0; pointer-events: none;
+}
+.tampon-like { left: 22px; color: #2ecc71; transform: rotate(-18deg); }
+.tampon-nope { right: 22px; color: #e74c3c; transform: rotate(18deg); }
+
+/* Boutons ronds sous la pile */
+.btn-rond { width: 72px; height: 72px; border-radius: 50%; border: none; font-size: 1.9rem; color: #fff;
+            box-shadow: 0 6px 16px rgba(0,0,0,.2); transition: transform .15s; }
+.btn-rond:hover { transform: scale(1.12); }
+.btn-rond:active { transform: scale(.92); }
+.btn-like { background: linear-gradient(135deg, var(--rose), #ff8a5c); }
+.btn-nope { background: linear-gradient(135deg, #95a5a6, #636e72); }
+
+/* ---------- Fenêtre "C'est un match" ---------- */
+.fenetre-match { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+                 background: linear-gradient(135deg, rgba(255,79,139,.95), rgba(255,138,92,.95)); color: #fff;
+                 animation: apparait .4s ease; }
+.fenetre-match[hidden] { display: none; }
+.fenetre-match canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fenetre-contenu { position: relative; animation: zoom .6s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes apparait { from { opacity: 0; } }
+@keyframes zoom { from { transform: scale(.3); } }
+
+/* Bulle de refus (le bug n'a pas voulu) */
+.bulle-refus { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 1500;
+               background: #2d3436; color: #fff; padding: .8rem 1.3rem; border-radius: 2rem; max-width: 90vw;
+               box-shadow: 0 6px 20px rgba(0,0,0,.3); animation: monte .3s ease; }
+.bulle-refus[hidden] { display: none; }
+@keyframes monte { from { transform: translate(-50%, 40px); opacity: 0; } }
+
+/* ---------- Catalogue ---------- */
+.carte-mini { overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.carte-mini:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.carte-mini-photo { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem;
+                    background: var(--couleur, var(--rose)); }
+.carte-mini.adopte .carte-mini-photo { filter: grayscale(.7); }
